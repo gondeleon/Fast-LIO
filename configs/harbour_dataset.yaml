@@ -1,0 +1,40 @@
+dataset_name: copenhagen_harbour_november_2025
+paths:
+  project_root_windows: C:\Users\gdele\Gonzalo\SLGreen\Campain_Harbour\November_2025
+  mcap_wsl: /mnt/c/Users/gdele/Gonzalo/SLGreen/Campain_Harbour/November_2025/data/data.mcap
+  gps_csv_wsl: /mnt/c/Users/gdele/Gonzalo/SLGreen/Campain_Harbour/November_2025/data/data/gps_new.csv
+  lidar_dir_wsl: /mnt/c/Users/gdele/Gonzalo/SLGreen/Campain_Harbour/November_2025/data/data/points
+  radar_dir_wsl: /mnt/c/Users/gdele/Gonzalo/SLGreen/Campain_Harbour/November_2025/data/data/Radar
+  fastlio_export_dir_wsl: /mnt/c/Users/gdele/Gonzalo/SLGreen/Campain_Harbour/November_2025/output_final/fastlio_export
+map_anchor:
+  start_lat: 55.6742309
+  start_lon: 12.5867385
+  end_lat: 55.6722001
+  end_lon: 12.580993
+frames:
+  body_frame: LiDAR/IMU
+  global_frame: ENU/projected map
+  body_to_enu_yaw_deg: -186.5
+  gps_to_body_x_m: -13.0
+  gps_to_body_y_m: -1.0
+  radar_to_lidar_yaw_deg: 199.0
+  lidar_to_radar_yaw_deg: 161.0
+radar_geometry:
+  transpose_after_load: false
+  azimuth_ccw: false
+  az_offset_deg: 199.0
+  mirror_x: false
+  apply_radar_to_lidar_image_warp: false
+  radar_image_to_body_yaw_deg: 0.0
+  r_max_full_m: 1000.0
+  r_max_used_m: 500.0
+  cart_res: 1000
+sync_policy:
+  common_time: radar_gps_mcap_epoch
+  do_not_modify_fastlio_online_timestamps: true
+  interpolate_fastlio_pose_at_radar_timestamps: true
+legacy_pair_transform_convention:
+  transform_field: T_used_forward_json
+  meaning: current scan -> previous/reference scan
+  accumulation: T_map_sensor_k = T_map_sensor_{k-1} @ T_used_forward_k
+  invert_transform: false
