@@ -1,0 +1,44 @@
+# ROS 2 build products
+build/
+install/
+log/
+**/build/
+**/install/
+**/log/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.ipynb_checkpoints/
+
+# Large data / outputs
+*.mcap
+*.bag
+*.db3
+*.pcd
+*.ply
+*.npz
+*.npy
+*.mat
+*.mp4
+*.avi
+*.mov
+*.png
+*.jpg
+*.jpeg
+outputs/
+data/
+clouds_npz/
+video_frames/
+
+# Fast-LIO runtime outputs
+ros2_ws/src/spark-fast-lio/spark_fast_lio/Log/
+ros2_ws/src/spark-fast-lio/spark_fast_lio/PCD/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
